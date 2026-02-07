@@ -1,39 +1,39 @@
-.post-info {
+.article-info {
   padding-bottom: 30px;
 }
 
-.post-content {
+.article-content {
   line-height: 35px;
   padding-bottom: 50px;
 }
 
-.post-content p {
+.article-content p {
   padding-top: 5px;
   padding-bottom: 5px;
 }
 
-.post-content h2, h3, h4, h5 {
+.article-content h2, h3, h4, h5 {
   padding-top: 20px;
 }
 
-.post-excerpt {
+.article-excerpt {
   padding-top: 10px;
 }
 
-.post-outline-container {
+.article-outline-container {
   position: sticky;
   top: 100px;
 }
 
 $outline-width: 300px;
-.post-outline {
+.article-outline {
   float: right;
   width: $outline-width;
   margin-right: -$outline-width - 60px;
 }
 
 @media (max-width: $page-width + $outline-width * 2) {
-  .post-outline {
+  .article-outline {
     display: none;
   }
 }

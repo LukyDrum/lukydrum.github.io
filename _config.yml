@@ -17,3 +17,9 @@ markdown: kramdown
 kramdown:
   syntax_highlighter: rouge
   input: GFM
+
+# Publish articles
+collections:
+  articles:
+    output: true
+    permalink: /articles/:slug

@@ -1,17 +1,17 @@
 let headings;
 
 document.addEventListener("DOMContentLoaded", () => {
-    const postContentDiv = document.querySelector(".post-content")
-    // Select the div with the class "post-outline"
-    const postOutlineDiv = document.querySelector('.post-outline');
-    
-    if (!postOutlineDiv) {
+    const articleContentDiv = document.querySelector(".article-content")
+    // Select the div with the class "article-outline"
+    const articleOutlineDiv = document.querySelector('.article-outline');
+
+    if (!articleOutlineDiv) {
         return;
     }
 
     // Find all heading elements within the div
-    headings = postContentDiv.querySelectorAll('h1, h2, h3, h4, h5, h6');
-    
+    headings = articleContentDiv.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
     // Append each heading back into the div in the same order
     var i = 0;
     headings.forEach(heading => {
@@ -22,15 +22,15 @@ document.addEventListener("DOMContentLoaded", () => {
       child.classList.add("outline-item");
       var p = document.createElement("p");
       p.appendChild(child);
-      postOutlineDiv.appendChild(p);  
+      articleOutlineDiv.appendChild(p);
 
       // Add id to heading
       heading.setAttribute("id", id);
       i += 1;
     });
-  
 
-    const outlineItems = document.querySelectorAll('.post-outline .outline-item');
+
+    const outlineItems = document.querySelectorAll('.article-outline .outline-item');
 
     // Function to find the active section
     const updateHighlight = () => {
@@ -59,4 +59,3 @@ document.addEventListener("DOMContentLoaded", () => {
     // Initial highlight
     updateHighlight();
 });
-
