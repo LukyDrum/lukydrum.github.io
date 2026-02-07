@@ -1,12 +1,62 @@
 <div class="header">
-  <div class="header-socials">
-    <a href="https://github.com/LukyDrum" target="_blank"><img src="/assets/logo/github-mark-white.svg" alt="GitHub Logo" class="socials-logo"></a>
-  </div>
+    <div class="header-socials">
+        <a href="https://github.com/LukyDrum" target="_blank"
+            ><img
+                src="/assets/logo/github-mark-white.svg"
+                alt="GitHub Logo"
+                class="socials-logo"
+        /></a>
+    </div>
 
-  <h1><a href="/">LukyDrum</a></h1>
-  <b><span>> </span></b><span>Coding, GameDev, ...</span><span class="blinking">|</span>
+    <h1><a href="/">LukyDrum</a></h1>
+    <b><span>> </span></b><span id="typewriter-text">Coding, GameDev, ...</span
+    ><span class="blinking">|</span>
 </div>
 
 <script>
+    const words = [
+        "Coding",
+        "Game Development",
+        "Algorithms",
+        "Pointless Tech"
+    ];
+    const elementId = "typewriter-text";
 
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    // Settings (in ms)
+    const typeSpeed = 80;
+    const deleteSpeed = 50;
+    const pauseBeforeDelete = 3000;
+    const pauseBeforeType = 500;
+
+    function typeEffect() {
+        const currentWord = words[wordIndex];
+        const element = document.getElementById(elementId);
+
+        if (isDeleting) {
+            element.textContent = currentWord.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            element.textContent = currentWord.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        let nextTick = isDeleting ? deleteSpeed : typeSpeed;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+            nextTick = pauseBeforeDelete;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            nextTick = pauseBeforeType;
+        }
+
+        setTimeout(typeEffect, nextTick);
+    }
+
+    document.addEventListener("DOMContentLoaded", typeEffect);
 </script>

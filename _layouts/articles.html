@@ -6,13 +6,16 @@ layout: default
 
 {% for article in site.articles %}
 <div class="padded article-preview">
-  <h2>
-    <a href="{{ article.url }}">{{ article.title }}</a>
-  </h2>
-  <span>{{ article.date | date: "%d %b, %Y" }}; ~ {{ article.read_time }} min</span>
-  <p class="article-excerpt">
-  {{ article.excerpt }}
-  <a href="{{ article.url }}">Read more...</a>
-  </p>
-  </div>
+    <h2>
+        <a href="{{ article.url }}">{{ article.title }}</a>
+    </h2>
+    <span
+        >{{ article.date | date: "%d %b, %Y" }}; ~ {{ article.read_time }}
+        min</span
+    >
+    <p class="article-excerpt">
+        {{ article.excerpt }}
+        <a href="{{ article.url }}">Read more...</a>
+    </p>
+</div>
 {% endfor %}
