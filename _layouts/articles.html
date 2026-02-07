@@ -4,7 +4,8 @@ layout: default
 
 <h1>Articles</h1>
 
-{% for article in site.articles %}
+{% assign sorted_articles = site.articles | sort: 'date' | reverse %}
+{% for article in sorted_articles %}
 <div class="padded article-preview">
     <h2>
         <a href="{{ article.url }}">{{ article.title }}</a>
