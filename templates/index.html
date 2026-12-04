@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block content %}
+<section class="intro">
+    <p>{{ config.description }}</p>
+</section>
+
+{% set posts = get_section(path="posts/_index.md") %}
+<section class="post-feed">
+    {% for page in posts.pages %}
+    <article class="post-item">
+        <div class="post-meta">
+            <time datetime="{{ page.date }}"
+                >{{ page.date | date(format="%Y-%m-%d") }}</time
+            >
+            <span class="sep">/</span>
+            <span>{{ page.reading_time }} min</span>
+        </div>
+        <h2 class="post-item-title">
+            <a href="{{ page.permalink }}">{{ page.title }}</a>
+        </h2>
+        {% if page.description %}
+        <p class="post-item-desc">{{ page.description }}</p>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+{% endblock content %}

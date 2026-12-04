@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block title %}{{ section.title }} — {{ config.title
+}}{% endblock title %} {% block description %}{{ section.description |
+default(value=config.description) }}{% endblock description %} {% block content
+%}
+<section class="intro">
+    <h1 class="page-heading">{{ section.title }}</h1>
+    {% if section.description %}
+    <p>{{ section.description }}</p>
+    {% endif %}
+</section>
+
+<section class="project-grid">
+    {% for page in section.pages %}
+    <a class="project-card" href="{{ page.permalink }}">
+        <div class="project-card-top">
+            <span class="project-title">{{ page.title }}</span>
+            {% if page.extra.status %}
+            <span class="project-status">{{ page.extra.status }}</span>
+            {% endif %}
+        </div>
+        {% if page.description %}
+        <p class="project-desc">{{ page.description }}</p>
+        {% endif %} {% if page.extra.stack %}
+        <div class="project-stack">
+            {% for tech in page.extra.stack %}
+            <span class="stack-pill">{{ tech }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </a>
+    {% endfor %}
+</section>
+{% endblock content %}

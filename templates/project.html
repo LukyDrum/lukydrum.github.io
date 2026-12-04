@@ -1,0 +1,72 @@
+{% extends "base.html" %} {% block title %}{{ page.title }} — {{ config.title
+}}{% endblock title %} {% block description %}{{ page.description |
+default(value=config.description) }}{% endblock description %} {% block content
+%}
+<article class="article">
+    <header class="article-header">
+        <div class="project-detail-meta">
+            {% if page.extra.status %}
+            <span class="project-status">{{ page.extra.status }}</span>
+            {% endif %} {% if page.extra.repo %}
+            <a
+                class="meta-link"
+                href="{{ page.extra.repo }}"
+                target="_blank"
+                rel="noopener"
+                >Source &nearr;</a
+            >
+            {% endif %} {% if page.extra.demo %}
+            <a
+                class="meta-link"
+                href="{{ page.extra.demo }}"
+                target="_blank"
+                rel="noopener"
+                >Live &nearr;</a
+            >
+            {% endif %}
+        </div>
+
+        <h1>{{ page.title }}</h1>
+
+        {% if page.description %}
+        <p class="article-subtitle">{{ page.description }}</p>
+        {% endif %} {% if page.extra.stack %}
+        <div class="project-stack detail-stack">
+            {% for tech in page.extra.stack %}
+            <span class="stack-pill">{{ tech }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </header>
+
+    {% if page.toc | length >= 2 %}
+    <details class="toc" open>
+        <summary>Contents</summary>
+        <ul>
+            {% for h1 in page.toc %}
+            <li>
+                <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+                {% if h1.children %}
+                <ul>
+                    {% for h2 in h1.children %}
+                    <li>
+                        <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+
+    <div class="article-body">{{ page.content | safe }}</div>
+
+    <div class="article-end">
+        <a href="{{ get_url(path='showcase') }}"
+            >&larr; All Projects</a
+        >
+    </div>
+</article>
+{% endblock content %}

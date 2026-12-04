@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+        <meta
+            name="description"
+            content="{% block description %}{{ config.description }}{% endblock description %}"
+        />
+        <link
+            rel="alternate"
+            type="application/atom+xml"
+            title="RSS Feed"
+            href="{{ get_url(path='atom.xml') }}"
+        />
+        <script>
+            (function () {
+                const saved = localStorage.getItem("theme");
+                const preferred = window.matchMedia(
+                    "(prefers-color-scheme: light)",
+                ).matches
+                    ? "light"
+                    : "dark";
+                document.documentElement.dataset.theme = saved || preferred;
+            })();
+        </script>
+        <link rel="stylesheet" href="{{ get_url(path='css/main.css') }}" />
+        <link
+            id="giallo-light"
+            rel="stylesheet"
+            href="{{ get_url(path='giallo-light.css') }}"
+        />
+        <link
+            id="giallo-dark"
+            rel="stylesheet"
+            href="{{ get_url(path='giallo-dark.css') }}"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+            crossorigin="anonymous"
+        />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+            crossorigin="anonymous"
+            onload="
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                    ],
+                })
+            "
+        ></script>
+    </head>
+    <body>
+        <div class="container">
+            <header class="site-header">
+                <a class="site-title" href="{{ config.base_url }}"
+                    >{{ config.title }}</a
+                >
+                <nav class="site-nav">
+                    <a href="{{ config.base_url }}">Posts</a>
+                    <a href="{{ get_url(path='showcase') }}">Showcase</a>
+                    <a href="{{ get_url(path='atom.xml') }}">RSS</a>
+                    <button
+                        id="theme-toggle"
+                        class="theme-toggle"
+                        type="button"
+                        aria-label="Toggle color theme"
+                    >
+                        Theme
+                    </button>
+                </nav>
+            </header>
+
+            <main>{% block content %}{% endblock content %}</main>
+
+            <footer class="site-footer">
+                <span>Zola // Static</span>
+                <a href="{{ get_url(path='atom.xml') }}">atom.xml</a>
+            </footer>
+        </div>
+
+        <script>
+            (function () {
+                const root = document.documentElement;
+                const btn = document.getElementById("theme-toggle");
+                const lightSheet = document.getElementById("giallo-light");
+                const darkSheet = document.getElementById("giallo-dark");
+
+                function sync(theme) {
+                    root.dataset.theme = theme;
+                    lightSheet.disabled = theme !== "light";
+                    darkSheet.disabled = theme !== "dark";
+                    btn.textContent = theme === "light" ? "Dark" : "Light";
+                }
+
+                sync(root.dataset.theme);
+
+                btn.addEventListener("click", function () {
+                    const next =
+                        root.dataset.theme === "light" ? "dark" : "light";
+                    localStorage.setItem("theme", next);
+                    sync(next);
+                });
+            })();
+        </script>
+        <script>
+            document.querySelectorAll("pre").forEach(function (pre) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "code-wrapper";
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                const btn = document.createElement("button");
+                btn.className = "copy-btn";
+                btn.type = "button";
+                btn.textContent = "Copy";
+                wrapper.appendChild(btn);
+
+                btn.addEventListener("click", async function () {
+                    const clone = pre.cloneNode(true);
+                    clone.querySelectorAll(".giallo-ln").forEach(function (ln) {
+                        ln.remove();
+                    });
+                    await navigator.clipboard.writeText(clone.innerText);
+                    btn.textContent = "Copied";
+                    btn.classList.add("copied");
+                    setTimeout(function () {
+                        btn.textContent = "Copy";
+                        btn.classList.remove("copied");
+                    }, 1500);
+                });
+            });
+        </script>
+    </body>
+</html>

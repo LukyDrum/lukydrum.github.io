@@ -1,0 +1,29 @@
+{% component callout(type: string) %}
+{% set kind = type | default(value="note") -%}
+<aside class="callout callout-{{ kind }}">
+    <div class="callout-title">{{ title | default(value=kind | upper) }}</div>
+    <div class="callout-body">{{ body | markdown | safe }}</div>
+</aside>
+{%- endcomponent %}
+
+<!-- Indentation would fuck this up -->
+{% component bars(title: string, max: float) -%}
+<div class="bench-chart">
+{% if title %}
+<div class="bench-title">{{ title }}</div>
+{% endif %} {% set rows = body | trim | split(pat="\n") %} {% for row in
+rows %} {% set parts = row | split(pat="|") %} {% if parts | length >= 3 %}
+{% set label = parts[0] | trim %} {% set val = parts[1] | trim | float %} {%
+set display = parts[2] | trim %} {% set pct = (val / max) * 100 %}
+<div class="bench-row">
+<div class="bench-meta">
+<span>{{ label }}</span>
+<span class="bench-val">{{ display }}</span>
+</div>
+<div class="bench-track">
+<div class="bench-fill {% if loop.first %}is-accent{% endif %}" style="width: {{ pct }}%;"></div>
+</div>
+</div>
+{% endif %} {% endfor %}
+</div>
+{%- endcomponent %}

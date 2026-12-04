@@ -1,0 +1,21 @@
+base_url = "https://lukydrum.github.io"
+title = "LukyDrum"
+description = "Whatever"
+default_language = "en"
+compile_sass = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+build_search_index = false
+
+[markdown]
+render_emoji = false
+smart_punctuation = true
+insert_anchor_links = "right"
+
+[markdown.highlighting]
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-macchiato"
+style = "class"
+
+[link_checker]
+internal_level = "error"
